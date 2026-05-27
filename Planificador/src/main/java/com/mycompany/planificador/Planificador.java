@@ -21,22 +21,30 @@ public class Planificador {
         System.out.println("LISTA ORIGINAL:");
         lista.mostrar();
 
-        // Preguntar qué proceso desea eliminar
-        System.out.print("\n¿Qué proceso desea eliminar? o presione enter si no desea eliminar nada: ");
-        String procesoEliminar = entrada.nextLine();
-
-        // Eliminar proceso
-        lista.eliminar(procesoEliminar);
-
-        // Mostrar lista actualizada
-        System.out.println("\nLISTA ACTUALIZADA:");
-        lista.mostrar();
-
         // Simulación derecha
         lista.recorrerDerecha(8);
 
         // Simulación izquierda
         lista.recorrerIzquierda(8);
+
+        // Preguntar al final si desea eliminar
+        System.out.print("\n¿Desea eliminar un proceso? (si/no): ");
+        String respuesta = entrada.nextLine();
+
+        if (respuesta.equalsIgnoreCase("si")) {
+
+            System.out.print("Ingrese el proceso a eliminar: ");
+            String procesoEliminar = entrada.nextLine();
+
+            lista.eliminar(procesoEliminar);
+
+            System.out.println("\nLISTA ACTUALIZADA:");
+            lista.mostrar();
+
+        } else {
+
+            System.out.println("\nPrograma finalizado.");
+        }
 
         entrada.close();
     }
